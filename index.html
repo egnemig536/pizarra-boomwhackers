@@ -241,9 +241,9 @@ body.estudio #dock,body.estudio #pn,body.estudio #pc{display:none!important}
 <script>
 (function(){
 var INK='#1b1f2a';
-var COL={'DO':'#e53935','DO#':'#f0621a','RE':'#fb8c00','RE#':'#fcb21a','MI':'#fdd835','FA':'#81c784','FA#':'#43a047','SOL':'#2e7d32','SOL#':'#5c6bc0','LA':'#8e24aa','SI♭':'#4a148c','SI':'#e91e63',"DO'":'#e53935'};
+var COL={'DO':'#e53935','DO#':'#f0621a','RE':'#fb8c00','RE#':'#fcb21a','MI':'#fdd835','FA':'#81c784','FA#':'#43a047','SOL':'#2e7d32','SOL#':'#5c6bc0','LA':'#8e24aa','SI♭':'#4a148c','SI':'#e91e63',"DO'":'#e53935',"RE'":'#fb8c00',"MI'":'#fdd835'};
 var ALIAS={'RE♭':'DO#','MI♭':'RE#','SOL♭':'FA#','LA♭':'SOL#'};
-var NOTES=['DO','DO#','RE','RE#','MI','FA','FA#','SOL','SOL#','LA','SI♭','SI',"DO'"];
+var NOTES=['DO','DO#','RE','RE#','MI','FA','FA#','SOL','SOL#','LA','SI♭','SI',"DO'","RE'","MI'"];
 var CHORDS=[
  {n:'DO M',k:'M',t:['DO','MI','SOL']},{n:'RE M',k:'M',t:['RE','FA#','LA']},{n:'MI M',k:'M',t:['MI','SOL#','SI']},
  {n:'FA M',k:'M',t:['FA','LA','DO']},{n:'SOL M',k:'M',t:['SOL','SI','RE']},{n:'LA M',k:'M',t:['LA','DO#','MI']},
@@ -576,7 +576,8 @@ function click(t,acc){
   g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(acc?0.6:0.35,t+0.005);g.gain.exponentialRampToValueAtTime(0.0001,t+0.08);
   o.start(t);o.stop(t+0.1);
 }
-function noteFreq(n){n=ALIAS[n]||n;return 261.63*Math.pow(2,NOTES.indexOf(n)/12)}
+var SEMI={'DO':0,'DO#':1,'RE':2,'RE#':3,'MI':4,'FA':5,'FA#':6,'SOL':7,'SOL#':8,'LA':9,'SI♭':10,'SI':11,"DO'":12,"RE'":14,"MI'":16};
+function noteFreq(n){n=ALIAS[n]||n;return 261.63*Math.pow(2,(SEMI[n]||0)/12)}
 function tone(f,t,dur,g){
   var o=ctx.createOscillator(),e=ctx.createGain(),len=Math.max(0.2,Math.min(dur*0.95,1.6));
   o.type='triangle';o.frequency.value=f;o.connect(e);e.connect(master);
