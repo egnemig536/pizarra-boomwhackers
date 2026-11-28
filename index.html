@@ -143,8 +143,6 @@ input[type=range]{width:200px;accent-color:var(--ink)}
 #hdr{background:linear-gradient(120deg,#fff,#f1edff);border-bottom:3px solid #6c5ce7;padding:12px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
 #hdr h1{margin:0;font-family:Fredoka,system-ui,sans-serif;font-size:clamp(1.4rem,4.2vw,2.3rem);font-weight:700;letter-spacing:.02em;line-height:1.1}
 #hdr h1 span{display:inline-block;text-shadow:0 2px 0 #0002}
-#hdr .vol{margin-left:auto;text-decoration:none;background:#6c5ce7;color:#fff;padding:9px 16px;border-radius:999px;font-family:Fredoka,system-ui,sans-serif;font-weight:600;font-size:15px;white-space:nowrap;box-shadow:0 3px 0 #4b3bb3}
-#hdr .vol:hover{filter:brightness(1.08)}
 #tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 14px;background:#fff;border-bottom:1px solid var(--line)}
 #tools input{font:inherit;padding:6px 10px;border:2px solid var(--line);border-radius:10px;min-width:200px}
 #tools .tb{font:inherit;padding:6px 12px;border-radius:10px;border:2px solid var(--ink);background:#fff;cursor:pointer;font-weight:600}
@@ -159,8 +157,7 @@ body.estudio #dock,body.estudio #pn,body.estudio #pc{display:none!important}
 </style>
 </head>
 <body>
-<header id="hdr"><h1 aria-label="Pizarra musical interactiva"><span style="color:#e53935">P</span><span style="color:#fb8c00">i</span><span style="color:#fdd835">z</span><span style="color:#43a047">a</span><span style="color:#8e24aa">r</span><span style="color:#e91e63">r</span><span style="color:#5c6bc0">a</span> <span style="color:#e53935">m</span><span style="color:#fb8c00">u</span><span style="color:#fdd835">s</span><span style="color:#43a047">i</span><span style="color:#8e24aa">c</span><span style="color:#e91e63">a</span><span style="color:#5c6bc0">l</span> <span style="color:#e53935">i</span><span style="color:#fb8c00">n</span><span style="color:#fdd835">t</span><span style="color:#43a047">e</span><span style="color:#8e24aa">r</span><span style="color:#e91e63">a</span><span style="color:#5c6bc0">c</span><span style="color:#e53935">t</span><span style="color:#fb8c00">i</span><span style="color:#fdd835">v</span><span style="color:#43a047">a</span></h1>
-  <a class="vol" href="https://sites.google.com/g.educaand.es/musiqueandoenlared/inicio" target="_blank" rel="noopener">← Volver a Musiqueando en la Red</a></header>
+<header id="hdr"><h1 aria-label="Pizarra musical interactiva"><span style="color:#e53935">P</span><span style="color:#fb8c00">i</span><span style="color:#fdd835">z</span><span style="color:#43a047">a</span><span style="color:#8e24aa">r</span><span style="color:#e91e63">r</span><span style="color:#5c6bc0">a</span> <span style="color:#e53935">m</span><span style="color:#fb8c00">u</span><span style="color:#fdd835">s</span><span style="color:#43a047">i</span><span style="color:#8e24aa">c</span><span style="color:#e91e63">a</span><span style="color:#5c6bc0">l</span> <span style="color:#e53935">i</span><span style="color:#fb8c00">n</span><span style="color:#fdd835">t</span><span style="color:#43a047">e</span><span style="color:#8e24aa">r</span><span style="color:#e91e63">a</span><span style="color:#5c6bc0">c</span><span style="color:#e53935">t</span><span style="color:#fb8c00">i</span><span style="color:#fdd835">v</span><span style="color:#43a047">a</span></h1></header>
 <div id="tools">
   <input id="ptitle" type="text" placeholder="Título de la canción" aria-label="Título de la canción">
   <button class="tb" id="bSave" type="button">💾 Guardar</button>
