@@ -257,16 +257,16 @@ var CHORDS=[
 ];
 /* Un bloque = media negra (una corchea). Duración en bloques:
    corchea 1 · negra 2 · negra con puntillo 3 · blanca 4 · blanca con puntillo 6 · redonda 8 */
-var DUR={corchea:1,negra:2,puntillo:3,blanca:4,blancap:6,redonda:8};
-var LAB={corchea:'Corchea',negra:'Negra',puntillo:'Negra con puntillo',blanca:'Blanca',blancap:'Blanca con puntillo',redonda:'Redonda'};
-var RLAB={corchea:'Silencio de corchea',negra:'Silencio de negra',puntillo:'Silencio de negra con puntillo',blanca:'Silencio de blanca',blancap:'Silencio de blanca con puntillo',redonda:'Silencio de redonda'};
-var FIGS=['corchea','negra','puntillo','blanca','blancap','redonda'];
+var DUR={semicorchea:1,corchea:2,negra:4,puntillo:6,blanca:8,blancap:12,redonda:16};
+var LAB={semicorchea:'Semicorchea',corchea:'Corchea',negra:'Negra',puntillo:'Negra con puntillo',blanca:'Blanca',blancap:'Blanca con puntillo',redonda:'Redonda'};
+var RLAB={semicorchea:'Silencio de semicorchea',corchea:'Silencio de corchea',negra:'Silencio de negra',puntillo:'Silencio de negra con puntillo',blanca:'Silencio de blanca',blancap:'Silencio de blanca con puntillo',redonda:'Silencio de redonda'};
+var FIGS=['semicorchea','corchea','negra','puntillo','blanca','blancap','redonda'];
 /* b = pulsos por compás · mu = bloques por compás · bu = bloques por pulso */
-var METERS={'2/4':{b:2,mu:4,bu:2},'3/4':{b:3,mu:6,bu:2},'4/4':{b:4,mu:8,bu:2},'6/8':{b:6,mu:6,bu:1}};
+var METERS={'2/4':{b:2,mu:8,bu:4},'3/4':{b:3,mu:12,bu:4},'4/4':{b:4,mu:16,bu:4},'6/8':{b:6,mu:12,bu:2}};
 var TEMPOS=[['Larghissimo','Muy amplio',30],['Largo','Ancho',50],['Lento','Lento',60],['Adagio','A gusto',70],['Andante','Andante (caminando)',88],['Moderato','Moderado',100],['Allegretto','Ligeramente alegre',114],['Allegro','Alegre (júbilo)',136],['Vivace','Vivo',140],['Presto','Rápido, apurado',170],['Prestissimo','Muy rápido',214]];
 var RO=false, MUTE=[];
 var S={comp:'4/4',M:2,bpm:80,v:[{type:'mel',items:[]},{type:'chord',items:[]}]};
-var geo={u:88};   /* ancho fijo de un bloque: las notas y acordes no cambian de tamaño */
+var geo={u:44};   /* ancho fijo de un bloque: las notas y acordes no cambian de tamaño */
 var $=function(id){return document.getElementById(id)};
 function col(n){return COL[n]||COL[ALIAS[n]]}
 function txt(hex){var r=parseInt(hex.substr(1,2),16),g=parseInt(hex.substr(3,2),16),b=parseInt(hex.substr(5,2),16);return (0.299*r+0.587*g+0.114*b)>150?INK:'#fff'}
@@ -274,7 +274,21 @@ function meter(){return METERS[S.comp]}
 function total(){return S.M*meter().mu}
 
 /* ---------- símbolos musicales ---------- */
+function svgSemi(kind,h){
+  var st='stroke="'+INK+'" stroke-linecap="round" stroke-linejoin="round" fill="none"', s='';
+  if(kind==='n'){
+    s+='<ellipse cx="9" cy="31" rx="6.8" ry="4.8" transform="rotate(-22 9 31)" fill="'+INK+'"/>';
+    s+='<line x1="15.4" y1="29" x2="15.4" y2="4" '+st+' stroke-width="2.4"/>';
+    s+='<path d="M15.4 4 C16 13 25 14 22.5 25" '+st+' stroke-width="2.6"/>';
+    s+='<path d="M15.4 10 C16 18 25 19 22.5 31" '+st+' stroke-width="2.6"/>';
+  }else{
+    s+='<circle cx="8" cy="13" r="3.2" fill="'+INK+'"/><path d="M10 12.5 Q16 12.5 19 7" '+st+' stroke-width="2.4"/><line x1="19" y1="7" x2="11" y2="36" '+st+' stroke-width="2.4"/>';
+    s+='<path d="M14 18 Q20 18 23 13" '+st+' stroke-width="2.4"/>';
+  }
+  return '<svg viewBox="0 0 28 40" height="'+h+'" width="'+(h*0.7)+'" aria-hidden="true">'+s+'</svg>';
+}
 function svg(kind,fig,h){
+  if(fig==='semicorchea')return svgSemi(kind,h);
   var s='',st='stroke="'+INK+'" stroke-linecap="round" stroke-linejoin="round" fill="none"';
   if(kind==='n'){
     var hollow=(fig==='blanca'||fig==='blancap'||fig==='redonda');
@@ -329,8 +343,8 @@ function tile(kind,f,lab,item){
   t.addEventListener('pointerdown',function(ev){drag(ev,item(),null)});return t;
 }
 function palette(){
-  NOTES.forEach(function(n){var e=mkCircle(n);e.addEventListener('pointerdown',function(ev){drag(ev,{t:'n',n:n,d:2,fig:null},null)});$(/[#♭]/.test(n)?'notesA':'notes').appendChild(e)});
-  CHORDS.forEach(function(ch){var e=div('pill',ch.n);e.addEventListener('pointerdown',function(ev){drag(ev,{t:'c',n:ch.n,d:2,fig:null},null)});$('ch'+ch.k).appendChild(e)});
+  NOTES.forEach(function(n){var e=mkCircle(n);e.addEventListener('pointerdown',function(ev){drag(ev,{t:'n',n:n,d:4,fig:null},null)});$(/[#♭]/.test(n)?'notesA':'notes').appendChild(e)});
+  CHORDS.forEach(function(ch){var e=div('pill',ch.n);e.addEventListener('pointerdown',function(ev){drag(ev,{t:'c',n:ch.n,d:4,fig:null},null)});$('ch'+ch.k).appendChild(e)});
   FIGS.forEach(function(f){
     $('figs').appendChild(tile('n',f,LAB[f],function(){return {t:'f',fig:f}}));
     $('rests').appendChild(tile('r',f,LAB[f],function(){return {t:'r',fig:f,d:DUR[f]}}));
@@ -655,7 +669,7 @@ palette();controls();lights();bpmLabel();setBpm(S.bpm);buttons();render();setPan
 function songTitle(){ return ($('ptitle').value||'').trim() || 'Mi partitura'; }
 function escT(t){ return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]}); }
 $('bSave').onclick=function(){
-  var data={app:'pizarra-musical',version:1,title:songTitle(),comp:S.comp,M:S.M,bpm:S.bpm,v:S.v};
+  var data={app:'pizarra-musical',title:songTitle(),comp:S.comp,M:S.M,bpm:S.bpm,v:S.v};
   var blob=new Blob([JSON.stringify(data)],{type:'application/json'});
   var a=document.createElement('a'); a.href=URL.createObjectURL(blob);
   a.download=songTitle().replace(/[^\wáéíóúñÁÉÍÓÚÑ ]+/g,'').trim().replace(/\s+/g,'-')+'.json';
