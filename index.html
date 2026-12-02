@@ -230,6 +230,7 @@ body.estudio #dock,body.estudio #pn,body.estudio #pc{display:none!important}
     <div class="dbody">
       <div class="dg"><div class="sub">Mayores</div><div class="drow pal ch" id="chM"></div></div>
       <div class="dg"><div class="sub">Menores</div><div class="drow pal ch" id="chm"></div></div>
+      <div class="dg"><div class="sub">Séptimas</div><div class="drow pal ch" id="ch7"></div></div>
       <div class="dg" id="extra" hidden><div class="sub">Más acordes</div><div class="drow pal ch" id="chX"></div></div>
     </div>
   </section>
@@ -238,10 +239,11 @@ body.estudio #dock,body.estudio #pn,body.estudio #pc{display:none!important}
 <script>
 (function(){
 var INK='#1b1f2a';
-var COL={'DO':'#e53935','DO#':'#f0621a','RE':'#fb8c00','RE#':'#fcb21a','MI':'#fdd835','FA':'#81c784','FA#':'#43a047','SOL':'#2e7d32','SOL#':'#5c6bc0','LA':'#8e24aa','SI♭':'#4a148c','SI':'#e91e63',"DO'":'#e53935',"RE'":'#fb8c00',"MI'":'#fdd835'};
+var COL={'DO':'#e53935','DO#':'#f0621a','RE':'#fb8c00','RE#':'#fcb21a','MI':'#fdd835','FA':'#81c784','FA#':'#43a047','SOL':'#2e7d32','SOL#':'#5c6bc0','LA':'#8e24aa','SI♭':'#4a148c','SI':'#e91e63',"DO'":'#e53935',"RE'":'#fb8c00',"MI'":'#fdd835',"FA'":'#81c784'};
 var ALIAS={'RE♭':'DO#','MI♭':'RE#','SOL♭':'FA#','LA♭':'SOL#'};
-var NOTES=['DO','DO#','RE','RE#','MI','FA','FA#','SOL','SOL#','LA','SI♭','SI',"DO'","RE'","MI'"];
+var NOTES=['DO','DO#','RE','RE#','MI','FA','FA#','SOL','SOL#','LA','SI♭','SI',"DO'","RE'","MI'","FA'"];
 var CHORDS=[
+ {n:'RE 7',k:'7',t:['RE','FA#','LA','DO']},{n:'MI 7',k:'7',t:['MI','SOL#','SI','RE']},{n:'SOL 7',k:'7',t:['SOL','SI','RE','FA']},
  {n:'DO M',k:'M',t:['DO','MI','SOL']},{n:'RE M',k:'M',t:['RE','FA#','LA']},{n:'MI M',k:'M',t:['MI','SOL#','SI']},
  {n:'FA M',k:'M',t:['FA','LA','DO']},{n:'SOL M',k:'M',t:['SOL','SI','RE']},{n:'LA M',k:'M',t:['LA','DO#','MI']},
  {n:'SI♭ M',k:'M',t:['SI♭','RE','FA']},{n:'SI M',k:'M',t:['SI','RE#','FA#']},
@@ -254,10 +256,10 @@ var CHORDS=[
 ];
 /* Un bloque = media negra (una corchea). Duración en bloques:
    corchea 1 · negra 2 · negra con puntillo 3 · blanca 4 · blanca con puntillo 6 · redonda 8 */
-var DUR={semicorchea:1,corchea:2,negra:4,puntillo:6,blanca:8,blancap:12,redonda:16};
-var LAB={semicorchea:'Semicorchea',corchea:'Corchea',negra:'Negra',puntillo:'Negra con puntillo',blanca:'Blanca',blancap:'Blanca con puntillo',redonda:'Redonda'};
-var RLAB={semicorchea:'Silencio de semicorchea',corchea:'Silencio de corchea',negra:'Silencio de negra',puntillo:'Silencio de negra con puntillo',blanca:'Silencio de blanca',blancap:'Silencio de blanca con puntillo',redonda:'Silencio de redonda'};
-var FIGS=['semicorchea','corchea','negra','puntillo','blanca','blancap','redonda'];
+var DUR={semicorchea:1,corchea:2,corcheap:3,negra:4,puntillo:6,blanca:8,blancap:12,redonda:16};
+var LAB={semicorchea:'Semicorchea',corchea:'Corchea',corcheap:'Corchea con puntillo',negra:'Negra',puntillo:'Negra con puntillo',blanca:'Blanca',blancap:'Blanca con puntillo',redonda:'Redonda'};
+var RLAB={semicorchea:'Silencio de semicorchea',corchea:'Silencio de corchea',corcheap:'Silencio de corchea con puntillo',negra:'Silencio de negra',puntillo:'Silencio de negra con puntillo',blanca:'Silencio de blanca',blancap:'Silencio de blanca con puntillo',redonda:'Silencio de redonda'};
+var FIGS=['semicorchea','corchea','corcheap','negra','puntillo','blanca','blancap','redonda'];
 /* b = pulsos por compás · mu = bloques por compás · bu = bloques por pulso */
 var METERS={'2/4':{b:2,mu:8,bu:4},'3/4':{b:3,mu:12,bu:4},'4/4':{b:4,mu:16,bu:4},'6/8':{b:6,mu:12,bu:2}};
 var TEMPOS=[['Larghissimo','Muy amplio',30],['Largo','Ancho',50],['Lento','Lento',60],['Adagio','A gusto',70],['Andante','Andante (caminando)',88],['Moderato','Moderado',100],['Allegretto','Ligeramente alegre',114],['Allegro','Alegre (júbilo)',136],['Vivace','Vivo',140],['Presto','Rápido, apurado',170],['Prestissimo','Muy rápido',214]];
@@ -285,6 +287,7 @@ function svgSemi(kind,h){
   return '<svg viewBox="0 0 28 40" height="'+h+'" width="'+(h*0.7)+'" aria-hidden="true">'+s+'</svg>';
 }
 function svg(kind,fig,h){
+  if(fig==='corcheap')return svg(kind,'corchea',h).replace('</svg>','<circle cx="23" cy="31" r="2.3" fill="'+INK+'"/></svg>');
   if(fig==='semicorchea')return svgSemi(kind,h);
   var s='',st='stroke="'+INK+'" stroke-linecap="round" stroke-linejoin="round" fill="none"';
   if(kind==='n'){
@@ -380,6 +383,7 @@ function render(){
     row.appendChild(sw);b.appendChild(row);
   });
   [].forEach.call(document.querySelectorAll('.sw'),function(s){s.scrollLeft=sx});
+
 }
 
 /* ---------- arrastrar y soltar ---------- */
@@ -587,7 +591,7 @@ function click(t,acc){
   g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(acc?0.6:0.35,t+0.005);g.gain.exponentialRampToValueAtTime(0.0001,t+0.08);
   o.start(t);o.stop(t+0.1);
 }
-var SEMI={'DO':0,'DO#':1,'RE':2,'RE#':3,'MI':4,'FA':5,'FA#':6,'SOL':7,'SOL#':8,'LA':9,'SI♭':10,'SI':11,"DO'":12,"RE'":14,"MI'":16};
+var SEMI={'DO':0,'DO#':1,'RE':2,'RE#':3,'MI':4,'FA':5,'FA#':6,'SOL':7,'SOL#':8,'LA':9,'SI♭':10,'SI':11,"DO'":12,"RE'":14,"MI'":16,"FA'":17};
 function noteFreq(n){n=ALIAS[n]||n;return 261.63*Math.pow(2,(SEMI[n]||0)/12)}
 function tone(f,t,dur,g){
   var o=ctx.createOscillator(),e=ctx.createGain(),len=Math.max(0.2,Math.min(dur*0.95,1.6));
