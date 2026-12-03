@@ -740,9 +740,9 @@ function drawTies(){
       var nx=null; els.forEach(function(v){ if(!nx && v._it && v._it.tcont && v._it.p===it.p+it.d && v._it.n===it.n) nx=v; });
       if(!nx) return;
       var a=w.getBoundingClientRect(), b=nx.getBoundingClientRect();
-      var x1=a.left+a.width*0.5-base.left, x2=b.left+b.width*0.5-base.left, y=a.top-base.top+4;
+      var x1=a.left+a.width*0.5-base.left, x2=b.left+b.width*0.5-base.left, y=a.bottom-base.top-6;
       var d=document.createElement('div'); d.className='tiearc';
-      d.style.cssText='position:absolute;left:'+x1+'px;width:'+(x2-x1)+'px;top:'+(y-6)+'px;height:12px;border-top:2px solid var(--ink);border-radius:50% 50% 0 0/100% 100% 0 0;pointer-events:none;z-index:3';
+      d.style.cssText='position:absolute;left:'+x1+'px;width:'+(x2-x1)+'px;top:'+y+'px;height:9px;border-bottom:2px solid var(--ink);border-radius:0 0 50% 50% / 0 0 100% 100%;pointer-events:none;z-index:3';
       sl.appendChild(d);
     });
   });
